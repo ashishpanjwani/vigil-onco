@@ -13,10 +13,21 @@ CHROMA_DIR = Path(__file__).parent.parent / "data" / "chroma"
 _vectorstore = None
 
 
+def _chroma_has_data() -> bool:
+    """Return True only if the chroma directory exists and has been populated."""
+    if not CHROMA_DIR.exists():
+        return False
+    # ChromaDB writes a sqlite3 file when populated
+    return any(CHROMA_DIR.glob("*.sqlite3")) or any(CHROMA_DIR.glob("chroma.sqlite3"))
+
+
 def _get_vectorstore():
     global _vectorstore
     if _vectorstore is not None:
         return _vectorstore
+
+    if not _chroma_has_data():
+        raise RuntimeError("ChromaDB not populated — run ingest.py first")
 
     from langchain_community.vectorstores import Chroma
     from langchain_community.embeddings import HuggingFaceEmbeddings
