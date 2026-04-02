@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:survivorshipguidelines.org)",
+      "Bash(python3 -c \"import pdfplumber; pdf = pdfplumber.open\\('/Users/ashish/.claude/projects/-Users-ashish-development-nonapzone-pediatric-onco/899fa753-33db-4628-b49b-fe8b54b0d00b/tool-results/webfetch-1775111935696-mgc61q.pdf'\\); page = pdf.pages[0]; print\\(page.extract_text\\(\\)[:3000]\\)\")",
+      "Bash(python3 -c \"import PyPDF2; reader = PyPDF2.PdfReader\\('/Users/ashish/.claude/projects/-Users-ashish-development-nonapzone-pediatric-onco/899fa753-33db-4628-b49b-fe8b54b0d00b/tool-results/webfetch-1775111935696-mgc61q.pdf'\\); print\\(reader.pages[0].extract_text\\(\\)[:3000]\\)\")",
+      "Bash(pdftotext '/Users/ashish/.claude/projects/-Users-ashish-development-nonapzone-pediatric-onco/899fa753-33db-4628-b49b-fe8b54b0d00b/tool-results/webfetch-1775111935696-mgc61q.pdf' -)",
+      "WebFetch(domain:cancersurvivor.passportforcare.org)",
+      "Bash(npx create-next-app@14 frontend --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --yes)",
+      "Bash(npx --yes create-next-app@latest frontend --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\")",
+      "Bash(npm install:*)",
+      "Bash(npx shadcn@latest init --yes --defaults)",
+      "Bash(npx shadcn@latest add badge card table tabs --yes)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d.get\\('version',''\\)\\)\")",
+      "Bash(npx tsc:*)",
+      "Bash(node -e \"const p = require\\('./node_modules/next/package.json'\\); console.log\\(p.version\\)\")",
+      "Bash(npm run:*)",
+      "Bash(python3 -c \"from services.scp_service import generate_scp; print\\('SCP service OK'\\)\")",
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3 -m pip install reportlab)",
+      "Bash(python3 -m pip install --user reportlab)",
+      "Bash(python3 -m pip install --break-system-packages reportlab)",
+      "Bash(python3 -c ':*)"
+    ]
+  }
+}

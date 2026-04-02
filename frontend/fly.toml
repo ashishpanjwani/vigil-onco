@@ -1,0 +1,28 @@
+app = "vigil-frontend"
+primary_region = "iad"
+
+[build]
+  [build.args]
+    NEXT_PUBLIC_API_URL = "https://vigil-backend.fly.dev"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 3000
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+[checks]
+  [checks.health]
+    grace_period = "30s"
+    interval = "15s"
+    method = "get"
+    path = "/"
+    port = 3000
+    timeout = "10s"
+    type = "http"

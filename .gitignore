@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.db
+
+# Environment files
+.env
+.env.*
+!.env.production
+!.env.example
+
+# Data (never commit the DB or vector store)
+backend/data/
+
+# Next.js
+frontend/.next/
+frontend/node_modules/
+frontend/out/
+
+# OS
+.DS_Store
