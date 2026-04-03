@@ -63,7 +63,15 @@ def compute_age_alerts(dob_str: str, treatment_history: list) -> list[str]:
         or t.get("agent", "").lower() == "methotrexate"
         for t in treatment_history
     )
+    has_cns_exposure = any(
+        (t.get("type") == "radiation" and any(s in t.get("site", "").lower() for s in ["cranial", "craniospinal"]))
+        or (t.get("type") == "intrathecal")
+        or (t.get("agent", "").lower() in ["methotrexate", "cytarabine"] and t.get("type") == "intrathecal")
+        for t in treatment_history
+    )
+    has_any_treatment = len(treatment_history) > 0
 
+    # Medical alerts
     if age >= 25 and has_chest_rt:
         alerts.append(
             "Annual breast MRI now recommended (chest/mediastinal radiation + age ≥25) — COG LTFU v6.0"
@@ -79,6 +87,26 @@ def compute_age_alerts(dob_str: str, treatment_history: list) -> list[str]:
     if age >= 18 and has_steroid_or_mtx:
         alerts.append(
             "DEXA bone density scan now recommended (corticosteroid/methotrexate exposure + age ≥18) — COG LTFU v6.0"
+        )
+
+    # Neurocognitive alerts
+    if age >= 10 and has_cns_exposure:
+        alerts.append(
+            "Neurocognitive evaluation now recommended (cranial/craniospinal radiation or intrathecal therapy + age ≥10) — COG LTFU v6.0"
+        )
+
+    # Psychosocial alerts
+    if age >= 13 and has_any_treatment:
+        alerts.append(
+            "Annual depression and anxiety screening recommended (PHQ-A) — COG LTFU v6.0 Psychosocial Section"
+        )
+    if 16 <= age <= 18 and has_any_treatment:
+        alerts.append(
+            "Transition readiness assessment now recommended — prepare for transfer to adult survivorship care — COG LTFU v6.0"
+        )
+    if age >= 18 and has_any_treatment:
+        alerts.append(
+            "Transfer to adult survivorship care program recommended — ensure continuity of COG LTFU follow-up plan — COG LTFU v6.0"
         )
 
     return alerts

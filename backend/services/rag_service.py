@@ -99,14 +99,21 @@ SURVIVOR:
 RELEVANT COG LTFU GUIDELINE EXCERPTS:
 {guideline_context if guideline_context else "Use your training knowledge of COG LTFU v6.0 guidelines."}
 
-Generate a comprehensive surveillance schedule. For each recommended screening test, output a JSON object with these exact fields:
-- test_name: string (e.g. "Echocardiogram")
-- system: string (one of: Cardiac, Endocrine, Neurological, Pulmonary, Sensory, Urinary, Musculoskeletal, Gastrointestinal, Reproductive, General, Subsequent Neoplasms)
+Generate a comprehensive surveillance schedule. For each recommended screening test or psychosocial check-in, output a JSON object with these exact fields:
+- test_name: string (e.g. "Echocardiogram", "PHQ-9 Depression Screen", "Neurocognitive Evaluation")
+- system: string (one of: Cardiac, Endocrine, Neurological, Pulmonary, Sensory, Urinary, Musculoskeletal, Gastrointestinal, Reproductive, General, Subsequent Neoplasms, Psychosocial, Neurocognitive)
 - frequency_months: integer (how often in months, e.g. 12 for annual)
 - rationale: string (1-2 sentences explaining why this test is needed for this specific survivor)
 - guideline_ref: string (e.g. "COG LTFU v6.0 — Cardiac Section")
 
-Output ONLY a valid JSON array of these objects, no other text. Be thorough — include all relevant screenings based on the treatment history."""
+Be thorough — include all relevant medical screenings AND psychosocial/neurocognitive assessments:
+- Always include annual depression and anxiety screening (PHQ-A or PHQ-9 depending on age) for all survivors
+- Include neurocognitive evaluation for survivors with cranial radiation, craniospinal radiation, or intrathecal methotrexate
+- Include transition readiness assessment for survivors approaching age 16-18
+- Include school/academic performance monitoring for school-age survivors with CNS treatment exposure
+- Include fear of recurrence and body image screening as part of psychosocial follow-up
+
+Output ONLY a valid JSON array of these objects, no other text."""
 
     message = client.messages.create(
         model="claude-sonnet-4-6",
